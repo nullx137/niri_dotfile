@@ -44,7 +44,7 @@ layout {
 }
 
 spawn-at-startup "waybar"
-spawn-at-startup "swaybg" "-i" "/home/null/Pictures/wallpeper/space.png"
+spawn-at-startup "swaybg" "-i" "space.png"
 
 hotkey-overlay {
     // skip-at-startup
