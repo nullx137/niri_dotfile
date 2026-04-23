@@ -23,6 +23,7 @@
 ```bash
 mkdir -p ~/.config/niri
 cp niri/config.kdl ~/.config/niri/config.kdl
+cp niri/space.png ~/.config/niri/space.png
 
 mkdir -p ~/.config/waybar
 cp waybar/config ~/.config/waybar/config
