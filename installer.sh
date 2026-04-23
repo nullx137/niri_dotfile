@@ -14,42 +14,35 @@ echo "Niri Dotfiles Installer"
 echo "==========================================="
 echo ""
 
-# Функция для резервного копирования
 backup_and_link() {
     local src="$1"
     local dest="$2"
     local name="$3"
     
-    # Создаём резервную копию если целевой файл существует
     if [ -e "$dest" ] || [ -L "$dest" ]; then
         mkdir -p "$BACKUP_DIR"
-        echo "📦 Резервное копирование $name..."
+        echo "📦 Backing up $name..."
         cp -r "$dest" "$BACKUP_DIR/" 2>/dev/null || true
         rm -rf "$dest"
     fi
     
-    # Создаём директорию назначения
     mkdir -p "$(dirname "$dest")"
-    
-    # Создаём symlink
     ln -s "$src" "$dest"
-    echo "✅ $name установлен"
+    echo "✅ $name installed"
 }
 
-# Функция установки конфига
 install_config() {
     local config_dir="$DOTFILES_DIR/$1"
     local config_name="$1"
     
     if [ ! -d "$config_dir" ]; then
-        echo "⚠️  Конфиг $config_name не найден, пропускаем"
+        echo "⚠️  Config $config_name not found, skipping"
         return
     fi
     
     echo ""
-    echo "━━━ Установка $config_name ━━━"
+    echo "━━━ Installing $config_name ━━━"
     
-    # Для каждого файла в конфиге
     for file in "$config_dir"/*; do
         if [ -f "$file" ]; then
             local filename=$(basename "$file")
@@ -59,25 +52,23 @@ install_config() {
     done
 }
 
-# Функция установки fastfetch с учётом дистрибутива
 install_fastfetch() {
     local config_dir="$DOTFILES_DIR/fastfetch"
     local dest_dir="$HOME/.config/fastfetch"
     
     if [ ! -d "$config_dir" ]; then
-        echo "⚠️  Конфиг fastfetch не найден, пропускаем"
+        echo "⚠️  Config fastfetch not found, skipping"
         return
     fi
     
     echo ""
-    echo "━━━ Установка fastfetch ━━━"
+    echo "━━━ Installing fastfetch ━━━"
     
-    # Создаём директорию назначения
     mkdir -p "$dest_dir"
     
     if [ -e "$dest_dir" ] || [ -L "$dest_dir" ]; then
         mkdir -p "$BACKUP_DIR"
-        echo "📦 Резервное копирование fastfetch..."
+        echo "📦 Backing up fastfetch..."
         cp -r "$dest_dir" "$BACKUP_DIR/" 2>/dev/null || true
         rm -rf "$dest_dir"
     fi
@@ -85,20 +76,17 @@ install_fastfetch() {
     mkdir -p "$dest_dir"
     
     if [ "$IS_EOS" = "yes" ]; then
-        # Для EndeavourOS - используем кастомный logo.txt
         ln -s "$config_dir/config.jsonc" "$dest_dir/config.jsonc"
         ln -s "$config_dir/logo.txt" "$dest_dir/logo.txt"
-        echo "✅ fastfetch установлен (с кастомным лого EndeavourOS)"
+        echo "✅ fastfetch installed (with EndeavourOS logo)"
     else
-        # Для других дистрибутивов - используем автоопределение лого
         ln -s "$config_dir/config-generic.jsonc" "$dest_dir/config.jsonc"
-        echo "✅ fastfetch установлен (с автолого дистрибутива)"
+        echo "✅ fastfetch installed (auto logo)"
     fi
 }
 
-# Проверяем зависимости
 check_deps() {
-    echo "🔍 Проверка зависимостей..."
+    echo "🔍 Checking dependencies..."
     
     local deps=("niri" "waybar" "fuzzel" "foot" "fastfetch")
     local missing=()
@@ -110,23 +98,21 @@ check_deps() {
     done
     
     if [ ${#missing[@]} -ne 0 ]; then
-        echo "⚠️  Не найдены: ${missing[*]}"
-        echo "   Установите их перед запуском этого скрипта"
+        echo "⚠️  Not found: ${missing[*]}"
+        echo "   Install them before running this script"
         echo ""
     else
-        echo "✅ Все зависимости установлены"
+        echo "✅ All dependencies installed"
     fi
 }
 
-# Главная функция
 main() {
     echo ""
-    echo "Директория dotfiles: $DOTFILES_DIR"
-    echo "Резервные копии: $BACKUP_DIR"
+    echo "Dotfiles directory: $DOTFILES_DIR"
+    echo "Backup directory: $BACKUP_DIR"
     echo ""
     
-    # Задаём вопрос о дистрибутиве
-    read -p "Это EndeavourOS? (y/n): " -r
+    read -p "Is this EndeavourOS? (y/n): " -r
     if [[ $REPLY =~ ^[Yy]$ ]]; then
         IS_EOS="yes"
     else
@@ -136,21 +122,25 @@ main() {
     
     check_deps
     
-    # Устанавливаем конфиги
     install_config "niri"
     install_config "waybar"
     install_config "fuzzel"
     install_config "foot"
     install_fastfetch
     
+    if [ -f "$DOTFILES_DIR/niri/space.png" ]; then
+        mkdir -p "$HOME/.config/niri"
+        cp "$DOTFILES_DIR/niri/space.png" "$HOME/.config/niri/space.png"
+        echo "✅ Wallpaper space.png copied"
+    fi
+    
     echo ""
     echo "==========================================="
-    echo "✅ Установка завершена!"
+    echo "✅ Installation complete!"
     echo "==========================================="
     echo ""
-    echo "Перезапустите niri для применения изменений"
-    echo "Или выполните: fastfetch для проверки"
+    echo "Restart niri to apply changes"
+    echo "Or run: fastfetch to verify"
 }
 
-# Запуск
 main "$@"

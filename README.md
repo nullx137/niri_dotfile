@@ -1,24 +1,28 @@
 # Niri Dotfiles
 
-Персональные конфигурационные файлы для оконного композитора Niri
+Personal configuration files for the Niri window compositor
 
-## Компоненты
+## Rice
 
-- **niri/** - Конфигурация оконного менеджера Niri
-- **waybar/** - Конфигурация статус-бара
-- **foot/** - Конфигурация эмулятора терминала
-- **fuzzel/** - Конфигурация лаунчера приложений
-- **fastfetch/** - Конфигурация инструмента информации о системе
+![rice](./rice.png)
 
-## Установка
+## Components
 
-Запустите скрипт установки:
+- **niri/** - Niri window manager configuration
+- **waybar/** - Status bar configuration
+- **foot/** - Terminal emulator configuration
+- **fuzzel/** - Application launcher configuration
+- **fastfetch/** - System information tool configuration
+
+## Installation
+
+Run the installer script:
 
 ```bash
 ./installer.sh
 ```
 
-Ручная установка:
+Manual installation:
 
 ```bash
 mkdir -p ~/.config/niri
@@ -39,22 +43,22 @@ mkdir -p ~/.config/fastfetch
 cp fastfetch/config.jsonc ~/.config/fastfetch/config.jsonc
 ```
 
-## Горячие клавиши
+## Hotkeys
 
-| Сочетание | Действие |
-|-----------|----------|
-| `Mod+RETURN` / `Mod+T` | Открыть терминал |
-| `Mod+D` | Открыть лаунчер приложений |
-| `Mod+O` | Переключить обзор |
-| `Mod+Q` | Закрыть окно |
-| `Mod+H/J/K/L` | Навигация по окнам |
-| `Mod+Ctrl+H/J/K/L` | Перемещение окон |
-| `Mod+[1-9]` | Переключение рабочего пространства |
-| `Mod+F` | Максимизировать колонку |
-| `Mod+Shift+F` | Полноэкранный режим |
-| `Print` | Скриншот |
-| `Mod+Shift+E` | Выйти из Niri |
+| Binding | Action |
+|---------|--------|
+| `Mod+RETURN` / `Mod+T` | Open terminal |
+| `Mod+D` | Open application launcher |
+| `Mod+O` | Toggle overview |
+| `Mod+Q` | Close window |
+| `Mod+H/J/K/L` | Window navigation |
+| `Mod+Ctrl+H/J/K/L` | Move window |
+| `Mod+[1-9]` | Switch workspace |
+| `Mod+F` | Maximize column |
+| `Mod+Shift+F` | Fullscreen |
+| `Print` | Screenshot |
+| `Mod+Shift+E` | Exit Niri |
 
-Дополнительные клавиши управления медиа и яркостью/громкостью через F-клавиши.
+Additional media and brightness/volume controls via F-keys.
 
-Требуется: niri, waybar, foot, fuzzel, brightnessctl, playerctl, swaylock
+Requires: niri, waybar, foot, fuzzel, brightnessctl, playerctl, swaylock
